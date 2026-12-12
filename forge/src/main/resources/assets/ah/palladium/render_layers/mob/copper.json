@@ -1,0 +1,16 @@
+{
+   "type": "palladium:compound",
+   "layers": [
+     {
+       "type": "palladium:skin_overlay",
+       "render_type": "solid",
+       "tint": "#E3826C",
+       "texture": "#entity"
+     },
+     {
+       "type": "palladium:skin_overlay",
+       "render_type": "solid",
+       "texture": "ah:textures/models/mob/copper.png"
+     }
+     ]
+ }

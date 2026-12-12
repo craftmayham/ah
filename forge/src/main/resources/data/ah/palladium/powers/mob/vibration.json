@@ -1,0 +1,81 @@
+{
+  "name": "Vibration",
+  "background": "minecraft:textures/block/red_wool.png",
+  "icon": "minecraft:bow",
+  "abilities": {
+    "CORE": {
+      "type": "palladium:dummy",
+      "hidden": true,
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    },
+    "vibrate":
+    {
+      "type": "palladium:vibrate",
+      "icon": "minecraft:blaze_rod",
+      "title": "null",
+      "bar_color": "light_gray",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "list_index": -1,
+      "gui_position": "null",
+      "gui_frame_type": "task",
+      "description": "null",
+      "intensity": 10,
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    },
+    "tool_hands": {
+      "type": "palladium:tool_hands",
+      "icon": "minecraft:wooden_pickaxe",
+      "title": "null",
+      "bar_color": "light_gray",
+      "hidden": false,
+      "hidden_in_bar": false,
+      "list_index": -1,
+      "gui_position": "null",
+      "gui_frame_type": "task",
+      "description": "null",
+      "drop_block_tags": [
+        "minecraft:mineable/pickaxe",
+        "minecraft:needs_iron_tool"
+      ],
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    },
+    "strength": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 0.2,
+      "operation": 0,
+      "uuid": "2d9ddb23-ba1f-45a3-8c88-45f23a0be447",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    }
+  }
+}

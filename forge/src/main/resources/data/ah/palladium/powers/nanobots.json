@@ -1,0 +1,856 @@
+{
+  "name": "Nanobots",
+  "background": "minecraft:textures/block/light_blue_wool.png",
+  "icon": "minecraft:command_block",
+  "gui_display_type": "tree",
+  "ability_bar_texture": "ah:textures/gui/ability_bar.png",
+  "abilities": {
+    "glowing_eye_render": {
+      "type": "palladium:render_layer",
+      "hidden": true,
+      "render_layer": "ah:nanobots/glowing_eye"
+    },
+    "form_selection": {
+      "type": "palladium:ability_wheel",
+      "icon": "minecraft:blaze_rod",
+      "title": "null",
+      "bar_color": "light_gray",
+      "hidden": false,
+      "hidden_in_bar": false,
+      "list_index": 0,
+      "gui_position": "null",
+      "gui_frame_type": "task",
+      "description": "null",
+      "abilities": [
+        "off",
+        "vector",
+        "skyrend",
+        "goliath_prime"
+      ],
+      "texture": "null",
+      "disable_mouse_scrolling": false,
+      "disable_center_icon": false,
+      "hide_locked": false,
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "CORE_dummy"
+          }
+        ],
+        "enabling": [
+          {
+            "type": "palladium:held",
+            "key_type": "key_bind",
+            "cooldown": 0
+          }
+        ]
+      }
+    },
+    "off": {
+      "type": "ah:prop_adjust_num",
+      "icon": "minecraft:barrier",
+      "title": "OFF",
+      "hidden": "true",
+      "prop": "form",
+      "mode": "set",
+      "amount": 0,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:ability_wheel",
+            "cooldown": 0
+          }
+        ]
+      }
+    },
+    "vector": {
+      "type": "ah:prop_adjust_num",
+      "icon": "minecraft:feather",
+      "title": "VECTOR",
+      "bar_color": "light_gray",
+      "hidden": false,
+      "hidden_in_bar": false,
+      "gui_position": "null",
+      "gui_frame_type": "task",
+      "description": "The nanobots take the most agile form they could find.",
+      "prop": "form",
+      "mode": "set",
+      "amount": 1,
+      "conditions": {
+"enabling": [
+  {
+    "type": "palladium:ability_wheel",
+    "cooldown": 0
+  }
+]
+}
+    },
+  "vector_scale":
+{
+  "type": "palladium:command",
+  "icon": "minecraft:command_block",
+  "title": "null",
+  "bar_color": "light_gray",
+  "hidden": false,
+  "hidden_in_bar": false,
+  "list_index": -1,
+  "gui_position": "null",
+  "gui_frame_type": "task",
+  "description": "null",
+  "first_tick_commands": [
+    "scale set pehkui:eye_height 1.3",
+    "scale set pehkui:hitbox_height 1.3"
+  ],
+  "last_tick_commands": [
+    "scale set pehkui:eye_height 1",
+    "scale set pehkui:hitbox_height 1"
+  ],
+  "commands": [
+  ],
+  "conditions": {
+    "enabling": [
+      {
+        "type": "palladium:animation_timer_ability",
+        "ability": "vector_animation",
+        "min": 44,
+        "max": 50
+      }
+    ]
+  }
+
+},
+    "vector_speed": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "attribute": "minecraft:generic.movement_speed",
+      "amount": 1.5,
+      "operation": 2,
+      "uuid": "798be4fb-af04-42f2-8948-e6ccdc0d99e1",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:animation_timer_ability",
+            "ability": "vector_animation",
+            "min": 44,
+            "max": 50
+          }
+        ]
+      }
+    },
+    "vector_jump": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "attribute": "palladium:jump_power",
+      "amount": 1.8,
+      "operation": 1,
+      "uuid": "798be2bb-af04-42f2-8948-e6ccdc0d99e1",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:animation_timer_ability",
+            "ability": "vector_animation",
+            "min": 44,
+            "max": 50
+          }
+        ]
+      }
+    },
+    "vector_leap": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "attribute": "palladium:leaping",
+      "amount": 4,
+      "operation": 1,
+      "uuid": "798be2bb-af04-42f2-8948-e6ccdc0d99e1",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:animation_timer_ability",
+            "ability": "vector_animation",
+            "min": 44,
+            "max": 50
+          }
+        ]
+      }
+    },
+  "fall_immunity":
+{
+  "type": "palladium:damage_immunity",
+  "hidden": true,
+  "damage_sources": [
+    "minecraft:is_fall"
+  ]
+},
+  "double_jump":
+  {
+    "type": "ah:double_jump",
+    "icon": "minecraft:apple",
+    "title": "null",
+    "bar_color": "light_gray",
+    "hidden": false,
+    "hidden_in_bar": false,
+    "list_index": -1,
+    "gui_position": "null",
+    "gui_frame_type": "task",
+    "description": "null",
+    "frequency": 20,
+    "amount": 3,
+    "conditions": {
+      "enabling": [
+        {
+          "type": "palladium:action",
+          "cooldown": 1,
+          "key_type": "space_bar",
+          "needs_empty_hand": false,
+          "allow_scrolling_when_crouching": true
+        }
+
+      ]
+    }
+  },
+    "vector_animation": {
+      "type": "palladium:animation_timer",
+      "hidden": true,
+      "start_value": 0,
+      "max_value": 50,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:integer_property",
+            "property": "form",
+            "min": 1,
+            "max": 1
+          }
+        ]
+      }
+    },
+  "vector_interpolation": {
+  "type": "palladium:animation_timer",
+  "hidden": true,
+  "start_value": 0,
+  "max_value": 8,
+  "conditions": {
+    "enabling": [
+      {
+        "type": "palladium:animation_timer_ability",
+        "ability": "vector_animation",
+        "min": 48,
+        "max": 50
+      }
+    ]
+  }
+},
+    "vector_render": {
+      "type": "palladium:render_layer",
+      "hidden": true,
+      "render_layer": "ah:nanobots/vector",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:animation_timer_ability",
+            "ability": "vector_animation",
+            "min": 1,
+            "max": 50
+          }
+        ]
+      }
+    },
+    "aim_blaster": {
+      "type": "palladium:aim",
+      "icon": "minecraft:blaze_rod",
+      "title": "null",
+      "bar_color": "light_gray",
+      "hidden": false,
+      "hidden_in_bar": false,
+      "list_index": 1,
+      "gui_position": "null",
+      "gui_frame_type": "task",
+      "description": "null",
+      "time": 10,
+      "arm": "left_arm",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:animation_timer_ability",
+            "ability": "vector_interpolation",
+            "min": 8,
+            "max": 8
+          },
+          {
+            "type": "palladium:held",
+            "cooldown": 0,
+            "key_type": "right_click",
+            "needs_empty_hand": true
+          }
+        ]
+      }
+    },
+  "show_blaster":
+{
+  "type": "palladium:show_both_arms",
+  "hidden": true,
+  "conditions": {
+    "enabling": [
+      {
+        "type": "palladium:ability_enabled",
+        "ability": "aim_blaster"
+      }
+    ]
+  }
+},
+    "fire_blaster": {
+      "type": "palladium:projectile",
+      "entity_type": "palladium:custom_projectile",
+      "hidden": true,
+      "velocity": 1.5,
+      "swinging_arm": "none",
+      "entity_data": {
+        "Damage": 3,
+        "Gravity": 0,
+        "Size": 0.2,
+        "Lifetime": 800,
+        "DieOnEntityHit": true,
+        "DieOnBlockHit": true,
+        "ExplosionRadius": 0,
+        "ExplosionCausesFire": false,
+        "ExplosionBlockInteraction": "keep",
+        "Appearances": [
+          {
+            "Type": "laser",
+            "Thickness": 0.1,
+            "Color": "#FB5059"
+          }
+        ]
+      },
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:action",
+            "key_type": "left_click",
+            "needs_empty_hand": true
+          },
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "aim_blaster"
+          }
+        ]
+      }
+    },
+  "blaster_open_animation":
+{
+  "type": "geckolib:render_layer_animation",
+  "hidden": true,
+  "render_layer": "ah:nanobots/vector",
+  "controller": "blaster",
+  "animation_trigger": "open",
+  "conditions": {
+    "enabling": [
+      {
+        "type": "palladium:ability_enabled",
+        "ability": "aim_blaster"
+      }
+    ]
+  }
+},
+
+    "blaster_close_animation":
+    {
+      "type": "geckolib:render_layer_animation",
+      "hidden": true,
+      "render_layer": "ah:nanobots/vector",
+      "controller": "blaster",
+      "animation_trigger": "close",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:not",
+            "conditions": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "aim_blaster"
+          }
+              ]
+          }
+        ]
+      }
+    },
+  "blaster_sound":
+{
+  "type": "palladium:play_sound",
+  "hidden": true,
+  "sound": "minecraft:entity.firework_rocket.launch",
+  "volume": 1,
+  "pitch": 1.4,
+  "looping": false,
+  "play_self": true,
+  "play_others": true,
+  "conditions": {
+    "enabling": [
+      {
+        "type": "palladium:ability_enabled",
+        "ability": "fire_blaster"
+      }
+    ]
+  }
+},
+  "blaster_open_sound":
+{
+  "type": "palladium:play_sound",
+  "hidden": true,
+  "sound": "minecraft:entity.shulker.shoot",
+  "volume": 1,
+  "pitch": 0.8,
+  "looping": false,
+  "play_self": true,
+  "play_others": true,
+  "conditions": {
+    "enabling": [
+      {
+        "type": "palladium:ability_first_tick",
+        "ability": "aim_blaster"
+      }
+    ]
+  }
+},
+    "skyrend": {
+      "type": "palladium:dummy",
+      "icon": "minecraft:stick",
+      "title": "null",
+      "bar_color": "light_gray",
+      "hidden": false,
+      "hidden_in_bar": false,
+      "list_index": -1,
+      "gui_position": "null",
+      "gui_frame_type": "task",
+      "description": "null",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:ability_wheel",
+            "cooldown": 0
+          }
+        ]
+      }
+    },
+    "goliath_prime": {
+  "type": "ah:prop_adjust_num",
+  "icon": "minecraft:diamond",
+  "title": "OFF",
+  "hidden": "true",
+  "prop": "form",
+  "mode": "set",
+  "amount": 2,
+  "conditions": {
+    "enabling": [
+      {
+        "type": "palladium:ability_wheel",
+        "cooldown": 0
+      }
+    ]
+  }
+},
+    "goliath_render": {
+      "type": "palladium:render_layer",
+      "hidden": true,
+      "render_layer": "ah:nanobots/goliath_prime",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:integer_property",
+            "property": "form",
+            "min": 2,
+            "max": 2
+          }
+        ]
+      }
+    },
+  "goliath_part_hide":
+{
+  "type": "palladium:hide_body_part",
+  "icon": "minecraft:blaze_rod",
+  "title": "null",
+  "bar_color": "light_gray",
+  "hidden": true,
+  "hidden_in_bar": true,
+  "list_index": -1,
+  "gui_position": "null",
+  "gui_frame_type": "task",
+  "description": "null",
+  "body_parts": [
+    "right_arm",
+    "left_arm",
+    "right_leg",
+    "left_leg"
+  ],
+  "affects_first_person": false,
+  "conditions": {
+    "enabling": [
+      {
+        "type": "palladium:integer_property",
+        "property": "form",
+        "min": 2,
+        "max": 2
+      }
+    ]
+  }
+},
+    "goliath_animation": {
+      "type": "palladium:animation_timer",
+      "hidden": true,
+      "start_value": 0,
+      "max_value": 50,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:integer_property",
+            "property": "form",
+            "min": 2,
+            "max": 2
+          }
+        ]
+      }
+    },
+    "CORE_dummy": {
+      "type": "palladium:dummy",
+      "icon": "minecraft:blaze_rod",
+      "title": "Dummy",
+      "hidden": false,
+      "hidden_in_bar": false,
+      "list_index": 0,
+      "gui_position": [
+        0,
+        0
+      ],
+      "description": "null",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    },
+    "power_upgrade_1": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/power_upgrade_1.png",
+      "title": "Power Increase 1",
+      "gui_position": [
+        1,
+        0
+      ],
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 10,
+      "operation": 0,
+      "uuid": "15ba61bb-4f7d-4edd-926c-2526e5fc9d04",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "CORE_dummy"
+          }
+        ]
+      }
+    },
+    "power_upgrade_2": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/power_upgrade_2.png",
+      "title": "Power Increase 2",
+      "gui_position": [
+        2,
+        0
+      ],
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 5,
+      "operation": 0,
+      "uuid": "9940e11b-49a4-4ded-a468-ff598ce164fe",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "power_upgrade_1"
+          }
+        ]
+      }
+    },
+    "power_upgrade_3": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/power_upgrade_3.png",
+      "title": "Power Increase 3",
+      "gui_position": [
+        3,
+        0
+      ],
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 4,
+      "operation": 0,
+      "uuid": "f4bd223d-fed5-49f6-9ffc-0571d5a95edb",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "power_upgrade_2"
+          }
+        ]
+      }
+    },
+    "health_upgrade_1": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/health_upgrade_1.png",
+      "title": "Health Increase 1",
+      "gui_position": [
+        0,
+        1
+      ],
+      "attribute": "minecraft:generic.max_health",
+      "amount": 8,
+      "operation": 0,
+      "uuid": "833b935c-746f-44c3-b7e9-f7bc449c3f45",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "CORE_dummy"
+          }
+        ]
+      }
+    },
+    "health_upgrade_2": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/health_upgrade_2.png",
+      "title": "Health Increase 2",
+      "gui_position": [
+        0,
+        2
+      ],
+      "attribute": "minecraft:generic.max_health",
+      "amount": 6,
+      "operation": 0,
+      "uuid": "55b5e9ae-5de8-4c54-821c-1ebc8cf83bca",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "health_upgrade_1"
+          }
+        ]
+      }
+    },
+    "health_upgrade_3": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/health_upgrade_3.png",
+      "title": "Health Increase 3",
+      "gui_position": [
+        0,
+        3
+      ],
+      "attribute": "minecraft:generic.max_health",
+      "amount": 6,
+      "operation": 0,
+      "uuid": "ee9ced85-235b-4934-84e9-be2f35ef7c00",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "health_upgrade_2"
+          }
+        ]
+      }
+    },
+    "endurance_upgrade_1": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/endurance_upgrade_1.png",
+      "title": "Endurance Increase 1",
+      "gui_position": [
+        -1,
+        0
+      ],
+      "attribute": "minecraft:generic.armor",
+      "amount": 0.02,
+      "operation": 0,
+      "uuid": "fc981797-79d7-426e-a5a1-785b753ea789",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "CORE_dummy"
+          }
+        ]
+      }
+    },
+    "endurance_upgrade_2": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/endurance_upgrade_2.png",
+      "title": "Endurance Increase 2",
+      "gui_position": [
+        -2,
+        0
+      ],
+      "attribute": "minecraft:generic.armor",
+      "amount": 0.02,
+      "operation": 0,
+      "uuid": "ab5d8036-b203-4578-9ad7-2af7c863a7e8",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "endurance_upgrade_1"
+          }
+        ]
+      }
+    },
+    "endurance_upgrade_3": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/endurance_upgrade_3.png",
+      "title": "Endurance Increase 3",
+      "gui_position": [
+        -3,
+        0
+      ],
+      "attribute": "minecraft:generic.armor",
+      "amount": 0.02,
+      "operation": 0,
+      "uuid": "3f51fbcf-2d01-4db8-a9b8-3a3465d51215",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "endurance_upgrade_2"
+          }
+        ]
+      }
+    },
+    "mining_upgrade_1": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "attribute": "palladium:destroy_speed",
+      "amount": 1,
+      "operation": 0,
+      "uuid": "428be4fb-af04-42f2-8948-e6ccdc0d99e7",
+      "conditions": {
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "endurance_upgrade_1"
+            }
+          ]
+        }
+      }
+    },
+    "mining_upgrade_2": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "attribute": "palladium:destroy_speed",
+      "amount": 1,
+      "operation": 0,
+      "uuid": "418be4fb-af04-42f2-8948-e6ccdc0d99e8",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "endurance_upgrade_2"
+          }
+        ]
+      }
+    },
+    "mining_upgrade_3": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "attribute": "palladium:destroy_speed",
+      "amount": 1,
+      "operation": 0,
+      "uuid": "498be4fb-af04-42f2-8948-e6ccdc0d99e9",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "endurance_upgrade_3"
+          }
+        ]
+      }
+    }
+  }
+}

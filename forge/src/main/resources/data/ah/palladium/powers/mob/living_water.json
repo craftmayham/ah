@@ -1,0 +1,172 @@
+{
+  "name": "Living Water",
+  "background": "minecraft:textures/block/red_wool.png",
+  "icon": "minecraft:bow",
+  "abilities": {
+    "CORE": {
+      "type": "palladium:dummy",
+      "hidden": true,
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    },
+    "water_body": {
+      "type": "palladium:render_layer",
+      "hidden": true,
+      "render_layer": "ah:mob/living_water",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    },
+    "swim_speed": {
+      "type": "palladium:attribute_modifier",
+      "attribute": "forge:swim_speed",
+      "uuid": "6b05c4b8-1db2-4c29-8bac-aa2b059e33d0",
+      "amount": 2,
+      "operation": 0,
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    },
+    "water_shuriken": {
+      "type": "palladium:projectile",
+      "entity_type": "palladium:custom_projectile",
+      "title": "Water Shuriken",
+      "list_index": 0,
+      "velocity": 1.5,
+      "entity_data": {
+        "Damage": 10,
+        "Gravity": 0.03,
+        "Appearances": [
+          {
+            "Type": "particles",
+            "ParticleType": "minecraft:dripping_water",
+            "Spread": 2.5
+          }
+        ]
+      },
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:interval",
+            "active_ticks": 5,
+            "disabled_ticks": 40
+          },
+          {
+            "type": "ah:has_target"
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    },
+    "water_shuriken_toggle": {
+      "type": "palladium:dummy",
+      "icon": "minecraft:blaze_rod",
+      "title": "Water Shuriken",
+      "hidden": false,
+      "hidden_in_bar": false,
+      "list_index": 0,
+      "gui_position": [
+        0,
+        0
+      ],
+      "description": "null",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:toggle",
+            "cooldown": 0,
+            "key_type": "key_bind",
+            "needs_empty_hand": false,
+            "allow_scrolling_when_crouching": true
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    },
+  "overuse": {
+  "type": "ah:prop_adjust_num",
+  "prop": "power_overuse",
+  "amount": 2,
+  "mode": "add",
+  "num2": 100,
+  "num3": 0,
+  "reset": false,
+    "conditions": {
+      "enabling": [
+        {
+          "type": "palladium:ability_enabled",
+          "ability": "water_shuriken_toggle"
+        }
+      ]
+    }
+},
+    "water_shuriken_player": {
+      "type": "palladium:projectile",
+      "entity_type": "palladium:custom_projectile",
+      "title": "Water Shuriken",
+      "list_index": 0,
+      "velocity": 1.5,
+      "entity_data": {
+        "Damage": 10,
+        "Gravity": 0.03,
+        "Appearances": [
+          {
+            "Type": "particles",
+            "ParticleType": "minecraft:dripping_water",
+            "Spread": 2.5
+          }
+        ]
+      },
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:ability_enabled",
+            "power": "ah:all_for_one",
+            "ability": "activate_stolen"
+          },
+          {
+            "type": "palladium:interval",
+            "active_ticks": 1,
+            "disabled_ticks": 20
+          },
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "water_shuriken_toggle"
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    }
+  }
+}

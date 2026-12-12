@@ -4,7 +4,7 @@ const InventoryScreen = Java.loadClass('net.minecraft.client.gui.screens.invento
 const Quaternionf = Java.loadClass('org.joml.Quaternionf');
 
 
-
+/*
 PalladiumEvents.renderPowerScreen(e => {
     let entity = Minecraft.getInstance().player;
     if (!entity) return;

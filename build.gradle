@@ -27,6 +27,7 @@ subprojects {
         // Curios
         modLocalRuntime "top.theillusivec4.curios:curios-forge:${rootProject.curios_version}"
         modCompileOnly "top.theillusivec4.curios:curios-forge:${rootProject.curios_version}:api"
+
     }
 }
 
@@ -136,6 +137,7 @@ allprojects {
         }
 
         maven { url 'https://jitpack.io' }
+
     }
 
     tasks.withType(JavaCompile) {

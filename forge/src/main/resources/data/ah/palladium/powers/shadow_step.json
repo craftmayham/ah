@@ -1,0 +1,564 @@
+{
+  "name": "Shadow Step",
+  "background": "minecraft:textures/block/black_wool.png",
+  "icon": "ah:textures/icons/shadow_step/shadow_travel.png",
+  "gui_display_type": "tree",
+  "ability_bar_texture": "ah:textures/gui/ability_bar.png",
+  "abilities": {
+    "shadow_travel":
+    {
+      "type": "ah:shadow_travel",
+      "icon": "ah:textures/icons/shadow_step/shadow_travel.png",
+      "title": "Shadow Travel",
+      "bar_color": "purple",
+      "list_index": 1,
+      "gui_frame_type": "task",
+      "description": "The user has learnt to send their mind through the darkness itself.",
+      "gui_position": [
+        0,
+        -1
+      ],
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:toggle",
+            "cooldown": 0,
+            "key_type": "key_bind",
+            "needs_empty_hand": false,
+            "allow_scrolling_when_crouching": true
+          },
+          {
+            "type": "ah:shadow_self_brightness"
+          },
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "shadow_tp_dummy"
+          }
+        ]
+      }
+    },
+  "shadow_travel_shader":
+{
+  "type": "palladium:shader_effect",
+  "hidden": true,
+  "shader": "ah:shaders/post/shadow_self_smoke.json",
+  "conditions": {
+    "enabling": [
+      {
+        "type": "palladium:ability_enabled",
+        "ability": "shadow_travel"
+      }
+    ]
+  }
+},
+    "shadow_tp_dummy":
+    {
+      "type": "palladium:dummy",
+      "icon": "ah:textures/icons/shadow_step/quick_step.png",
+      "title": "Quick Step",
+      "bar_color": "purple",
+      "list_index": 0,
+      "gui_frame_type": "task",
+      "description": "With a single step forward, the user sinks through the shadows around them arriving somewhere else.",
+      "gui_position": [
+        0,
+        0
+      ],
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:activation",
+            "cooldown": 0,
+            "ticks": 10,
+            "key_type": "key_bind",
+            "needs_empty_hand": false,
+            "allow_scrolling_when_crouching": true
+          },
+          {
+            "type": "ah:shadow_self_brightness"
+          },
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    },
+    "shadow_tp_animation":
+    {
+      "type": "palladium:animation_timer",
+      "hidden": true,
+      "start_value": 1,
+      "max_value": 10,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "shadow_tp_dummy"
+          },
+          {
+            "type": "palladium:not",
+            "conditions": [
+              {
+                "type": "palladium:ability_enabled",
+                "ability": "shadow_travel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "shadow_portal":
+    {
+      "type": "ah:shadow_portal",
+      "icon": "ah:textures/icons/shadow_step/shadow_portal.png",
+      "title": "Shadow Portal",
+      "bar_color": "purple",
+      "list_index": 2,
+      "gui_frame_type": "task",
+      "description": "Pull people through specific shadows you've marked out. Activate once then once again in shadow travel to mark locations. Shift to activate.",
+      "gui_position": [
+        0,
+        -2
+      ],
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:action",
+            "cooldown": 0,
+            "key_type": "key_bind",
+            "needs_empty_hand": false,
+            "allow_scrolling_when_crouching": true
+          },
+          {
+            "type": "ah:shadow_self_brightness"
+          },
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "shadow_travel"
+          }
+        ]
+      }
+    },
+    "shadow_tp":
+    {
+      "type": "ah:shadow_tp",
+      "hidden": true,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:animation_timer_ability",
+            "ability": "shadow_tp_animation",
+            "min": 2,
+            "max": 2
+          },
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "shadow_tp_dummy"
+          },
+          {
+            "type": "palladium:not",
+            "conditions": [
+              {
+                "type": "palladium:ability_enabled",
+                "ability": "shadow_travel"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "shadow_self_tp":
+    {
+      "type": "ah:shadow_self_tp",
+      "hidden": true,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "shadow_tp_dummy"
+          },
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "shadow_travel"
+          }
+        ]
+      }
+    },
+    "shadow_tp_sounds": {
+      "type": "palladium:play_sound",
+      "hidden": true,
+      "sound": "minecraft:entity.enderman.teleport",
+      "volume": 0.5,
+      "pitch": 0.8,
+      "looping": false,
+      "play_self": true,
+      "play_others": true,
+      "conditions": {
+        "enabling": {
+          "type": "palladium:or",
+          "conditions": [
+            {
+              "type": "palladium:ability_enabled",
+              "ability": "shadow_tp"
+            },
+            {
+              "type": "palladium:ability_enabled",
+              "ability": "shadow_self_tp"
+            }
+          ]
+        }
+      }
+    },
+    "power_upgrade_1": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/power_upgrade_1.png",
+      "title": "Power Increase 1",
+      "gui_position": [
+        1,
+        0
+      ],
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 10,
+      "operation": 0,
+      "uuid": "15ba61bb-4f7d-4edd-926c-2526e5fc9d04",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "shadow_tp_dummy"
+          }
+        ]
+      }
+    },
+    "power_upgrade_2": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/power_upgrade_2.png",
+      "title": "Power Increase 2",
+      "gui_position": [
+        2,
+        0
+      ],
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 5,
+      "operation": 0,
+      "uuid": "9940e11b-49a4-4ded-a468-ff598ce164fe",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "power_upgrade_1"
+          }
+        ]
+      }
+    },
+    "power_upgrade_3": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/power_upgrade_3.png",
+      "title": "Power Increase 3",
+      "gui_position": [
+        3,
+        0
+      ],
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 4,
+      "operation": 0,
+      "uuid": "f4bd223d-fed5-49f6-9ffc-0571d5a95edb",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "power_upgrade_2"
+          }
+        ]
+      }
+    },
+    "health_upgrade_1": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/health_upgrade_1.png",
+      "title": "Health Increase 1",
+      "gui_position": [
+        0,
+        1
+      ],
+      "attribute": "minecraft:generic.max_health",
+      "amount": 8,
+      "operation": 0,
+      "uuid": "833b935c-746f-44c3-b7e9-f7bc449c3f45",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "shadow_tp_dummy"
+          }
+        ]
+      }
+    },
+    "health_upgrade_2": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/health_upgrade_2.png",
+      "title": "Health Increase 2",
+      "gui_position": [
+        0,
+        2
+      ],
+      "attribute": "minecraft:generic.max_health",
+      "amount": 6,
+      "operation": 0,
+      "uuid": "55b5e9ae-5de8-4c54-821c-1ebc8cf83bca",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "health_upgrade_1"
+          }
+        ]
+      }
+    },
+    "health_upgrade_3": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/health_upgrade_3.png",
+      "title": "Health Increase 3",
+      "gui_position": [
+        0,
+        3
+      ],
+      "attribute": "minecraft:generic.max_health",
+      "amount": 6,
+      "operation": 0,
+      "uuid": "ee9ced85-235b-4934-84e9-be2f35ef7c00",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "health_upgrade_2"
+          }
+        ]
+      }
+    },
+    "endurance_upgrade_1": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/endurance_upgrade_1.png",
+      "title": "Endurance Increase 1",
+      "gui_position": [
+        -1,
+        0
+      ],
+      "attribute": "minecraft:generic.armor",
+      "amount": 0.02,
+      "operation": 0,
+      "uuid": "fc981797-79d7-426e-a5a1-785b753ea789",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "shadow_tp_dummy"
+          }
+        ]
+      }
+    },
+    "endurance_upgrade_2": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/endurance_upgrade_2.png",
+      "title": "Endurance Increase 2",
+      "gui_position": [
+        -2,
+        0
+      ],
+      "attribute": "minecraft:generic.armor",
+      "amount": 0.02,
+      "operation": 0,
+      "uuid": "ab5d8036-b203-4578-9ad7-2af7c863a7e8",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "endurance_upgrade_1"
+          }
+        ]
+      }
+    },
+    "endurance_upgrade_3": {
+      "type": "palladium:attribute_modifier",
+      "icon": "ah:textures/icons/endurance_upgrade_3.png",
+      "title": "Endurance Increase 3",
+      "gui_position": [
+        -3,
+        0
+      ],
+      "attribute": "minecraft:generic.armor",
+      "amount": 0.02,
+      "operation": 0,
+      "uuid": "3f51fbcf-2d01-4db8-a9b8-3a3465d51215",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:scoreboard_score_buyable",
+            "objective": "ah.skill_points",
+            "score": 1,
+            "icon": "minecraft:command_block",
+            "description": {
+              "text": "Skill Points"
+            }
+          },
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "endurance_upgrade_2"
+          }
+        ]
+      }
+    },
+    "mining_upgrade_1": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "attribute": "palladium:destroy_speed",
+      "amount": 1,
+      "operation": 0,
+      "uuid": "428be4fb-af04-42f2-8948-e6ccdc0d99e7",
+      "conditions": {
+        "conditions": {
+          "enabling": [
+            {
+              "type": "palladium:ability_unlocked",
+              "ability": "endurance_upgrade_1"
+            }
+          ]
+        }
+      }
+    },
+    "mining_upgrade_2": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "attribute": "palladium:destroy_speed",
+      "amount": 1,
+      "operation": 0,
+      "uuid": "418be4fb-af04-42f2-8948-e6ccdc0d99e8",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "endurance_upgrade_2"
+          }
+        ]
+      }
+    },
+    "mining_upgrade_3": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "attribute": "palladium:destroy_speed",
+      "amount": 1,
+      "operation": 0,
+      "uuid": "498be4fb-af04-42f2-8948-e6ccdc0d99e9",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "endurance_upgrade_3"
+          }
+        ]
+      }
+    }
+  }
+}

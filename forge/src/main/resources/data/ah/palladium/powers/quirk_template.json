@@ -3,6 +3,11 @@
   "background": "minecraft:textures/block/light_blue_wool.png",
   "icon": "minecraft:command_block",
   "abilities": {
+    "bunny_ears": {
+      "type": "palladium:render_layer",
+      "hidden": true,
+      "render_layer": "ah:nanobots/goat_legs"
+    },
     "CORE_dummy": {
       "type": "palladium:dummy",
       "icon": "minecraft:blaze_rod",
@@ -18,7 +23,7 @@
       "conditions": {
         "unlocking": [
           {
-            "type": "palladium:has_effect",
+            "type": "hertz:dampened_by",
             "effect": "dampened:genetic"
           }
         ]
@@ -343,11 +348,6 @@
           }
         ]
       }
-    },
-    "set_name_description": {
-      "type": "ah:set_name_description",
-      "hidden": true,
-      "power_description": "This is just a blank power with only the basics for making a new quirk."
     }
   }
 }

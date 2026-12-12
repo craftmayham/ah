@@ -1,0 +1,32 @@
+{
+  "name": "Electrified",
+  "background": "minecraft:textures/block/red_wool.png",
+  "icon": "minecraft:bow",
+  "abilities": {
+    "CORE": {
+      "type": "palladium:dummy",
+      "hidden": true,
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    },
+    "electricity": {
+      "type": "palladium:render_layer",
+      "hidden": true,
+      "render_layer": "ah:mob/electrified",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    }
+  }
+}

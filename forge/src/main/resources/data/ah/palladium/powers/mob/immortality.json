@@ -1,0 +1,25 @@
+{
+  "name": "Immortality",
+  "background": "minecraft:textures/block/green_wool.png",
+  "icon": "minecraft:totem_of_undying",
+  "gui_display_type": "tree",
+  "abilities": {
+    "immortal": {
+      "type": "palladium:immortality",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          },
+          {
+            "type": "ah:nearby_blocks",
+            "blocktag": "ah:gold"
+          }
+        ]
+      }
+    }
+  }
+}

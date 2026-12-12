@@ -1,0 +1,11 @@
+{
+  "textures": {
+    "normal": "ah:textures/models/armor/summoner/summoner_ribcage.png",
+    "slim": "ah:textures/models/armor/summoner/summoner_ribcage.png"
+  },
+  "model_layers": {
+    "normal": "palladium:humanoid#suit",
+    "slim": "palladium:humanoid#suit"
+  },
+  "hide_second_layer": false
+}

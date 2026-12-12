@@ -1,0 +1,80 @@
+{
+  "name": "Speedster",
+  "background": "minecraft:textures/block/green_wool.png",
+  "icon": "minecraft:feather",
+  "abilities": {
+    "CORE": {
+      "type": "palladium:dummy",
+      "hidden": true,
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    },
+    "speed": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "attribute": "minecraft:generic.movement_speed",
+      "amount": 0.4,
+      "operation": 0,
+      "uuid": "9bc21887-d916-478d-b9cb-dfa42c0a749c",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    },
+    "atckspeed": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "attribute": "minecraft:generic.attack_speed",
+      "amount": 1,
+      "operation": 0,
+      "uuid": "ff62e7c8-1bd5-420b-9d92-b3ab1d1ef95d",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    },
+    "walk_on_water": {
+      "type": "palladium:fluid_walking",
+      "hidden": true,
+      "fluid_tag": "minecraft:water",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    },
+  "trail":
+{
+  "type": "palladium:trail",
+  "hidden": true,
+  "trail": "ah:speedster_trail",
+  "conditions": {
+    "unlocking": [
+      {
+        "type": "palladium:ability_enabled",
+        "ability": "CORE"
+      }
+    ]
+  }
+}
+  }
+}

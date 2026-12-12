@@ -1,0 +1,9 @@
+{
+  "type": "palladium:gradient",
+  "color": "#ADD8E6",
+  "spacing": 1,
+  "lifetime": 20,
+  "requires_movement": true,
+  "opacity": 0.2,
+  "normal_transparency": false
+}

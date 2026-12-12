@@ -1,0 +1,110 @@
+{
+  "name": "Intagibility",
+  "background": "minecraft:textures/block/white_wool.png",
+  "icon": "minecraft:bow",
+  "abilities": {
+    "player_intang": {
+      "type": "palladium:intangibility",
+      "icon": "minecraft:phantom_membrane",
+      "title": "Intagibility",
+      "bar_color": "light_gray",
+      "hidden": true,
+      "hidden_in_bar": false,
+      "list_index": -1,
+      "vertical": false,
+      "blacklist": "palladium:prevents_intangibility",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:toggle",
+            "cooldown": 0,
+            "key_type": "key_bind"
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "palladium:entity_type",
+            "entity_type": "minecraft:player"
+          },
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    },
+    "player_intang_vert": {
+      "type": "palladium:intangibility",
+      "hidden": true,
+      "vertical": true,
+      "blacklist": "palladium:prevents_intangibility",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:crouching"
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "player_intang"
+          }
+        ]
+      }
+    },
+    "mob_intang": {
+      "type": "palladium:intangibility",
+      "icon": "minecraft:phantom_membrane",
+      "title": "Intagibility",
+      "bar_color": "light_gray",
+      "hidden": true,
+      "hidden_in_bar": false,
+      "list_index": -1,
+      "vertical": false,
+      "blacklist": "palladium:prevents_intangibility",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:not",
+            "conditions": [
+              {
+                "type": "palladium:entity_type",
+                "entity_type": "minecraft:player"
+              }
+            ]
+          },
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    },
+    "mob_intang_vert": {
+      "type": "palladium:intangibility",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "list_index": -1,
+      "vertical": true,
+      "blacklist": "palladium:prevents_intangibility",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:interval",
+            "active_ticks": 5,
+            "disabled_ticks": 50
+          },
+          {
+            "type": "ah:has_target"
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "mob_intang"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1077,11 +1077,6 @@
                 ]
             }
         },
-        "set_name_description": {
-            "type": "ah:set_name_description",
-            "hidden": true,
-            "power_description": "The user is able to transform their whole body into a gas"
-        },
         "half_mass_form": {
             "type": "palladium:dummy",
             "icon": "ah:textures/icons/sublimation/half_mass_form.png",

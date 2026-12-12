@@ -1,0 +1,55 @@
+{
+  "name": "2x Strength",
+  "background": "minecraft:textures/block/green_wool.png",
+  "icon": "minecraft:diamond_sword",
+  "abilities": {
+    "CORE": {
+      "type": "palladium:dummy",
+      "hidden": true,
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    },
+    "strength": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "list_index": -1,
+      "attribute": "minecraft:generic.attack_damage",
+      "amount": 2,
+      "operation": 0,
+      "uuid": "2d1ddb23-ba1f-45a3-8c88-45f23a0be447",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    },
+    "knock": {
+      "type": "palladium:attribute_modifier",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "list_index": -1,
+      "attribute": "minecraft:generic.attack_knockback",
+      "amount": 2,
+      "operation": 0,
+      "uuid": "da7eb6a5-ccd4-41a7-8758-1977c375fba4",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "CORE"
+          }
+        ]
+      }
+    }
+  }
+}

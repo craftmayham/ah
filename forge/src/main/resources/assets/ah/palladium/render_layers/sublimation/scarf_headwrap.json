@@ -57,7 +57,7 @@
 	},
 	{
   "model_layer": "ah:hanging_goggles",
-  "texture": "ah:textures/models/armor/sublimate/sublimation/sublimation_goggles.png"
+  "texture": "ah:textures/models/armor/sublimate/sublimation_goggles.png"
 }
 	]
 }

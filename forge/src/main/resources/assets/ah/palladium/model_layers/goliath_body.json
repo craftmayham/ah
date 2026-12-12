@@ -1,0 +1,95 @@
+{
+	"format_version": "1.12.0",
+	"minecraft:geometry": [
+		{
+			"description": {
+				"identifier": "geometry.minecraft:player#main",
+				"texture_width": 256,
+				"texture_height": 256,
+				"visible_bounds_width": 7,
+				"visible_bounds_height": 4.5,
+				"visible_bounds_offset": [0, 1.75, 0]
+			},
+			"bones": [
+				{
+					"name": "right_arm",
+					"pivot": [-5, 22, 0],
+					"cubes": [
+						{"origin": [-8, 12, -2], "size": [4, 12, 4], "uv": [64, 67]}
+					]
+				},
+				{
+					"name": "big_left_arm",
+					"parent": "right_arm",
+					"pivot": [-22, 37, 2],
+					"rotation": [-42.73421, 15.69986, 16.32495],
+					"cubes": [
+						{"origin": [-29, 1, -2], "size": [8, 35, 12], "uv": [20, 40]}
+					]
+				},
+				{
+					"name": "left_leg",
+					"pivot": [1.9, 12, 0],
+					"cubes": [
+						{"origin": [-0.1, 0, -2], "size": [4, 12, 4], "uv": [80, 67]}
+					]
+				},
+				{
+					"name": "big_left_leg",
+					"parent": "left_leg",
+					"pivot": [16, 0, -4],
+					"cubes": [
+						{"origin": [8.1, 0, -6], "size": [8, 12, 8], "uv": [32, 67]}
+					]
+				},
+				{
+					"name": "body",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "goliath_body",
+					"parent": "body",
+					"pivot": [1, 28, 7],
+					"rotation": [22.5, 0, 0],
+					"cubes": [
+						{"origin": [-24, 15, -20], "size": [48, 32, 35], "uv": [0, 0]},
+						{"origin": [-24, 15, -9], "size": [48, 32, 0], "uv": [35, 0]}
+					]
+				},
+				{
+					"name": "goliath_body1",
+					"parent": "body",
+					"pivot": [0, 24, 0]
+				},
+				{
+					"name": "left_arm",
+					"pivot": [5, 22, 0]
+				},
+				{
+					"name": "big_right_arm2",
+					"parent": "left_arm",
+					"pivot": [22, 37, 2],
+					"rotation": [-42.73421, -15.69986, -16.32495],
+					"cubes": [
+						{"origin": [21, 1, -2], "size": [8, 35, 12], "uv": [20, 40], "mirror": true}
+					]
+				},
+				{
+					"name": "right_leg",
+					"pivot": [-1.9, 12, 0],
+					"cubes": [
+						{"origin": [-3.9, 0, -2], "size": [4, 12, 4], "uv": [80, 83]}
+					]
+				},
+				{
+					"name": "big_right_leg",
+					"parent": "right_leg",
+					"pivot": [-8, 0, -4],
+					"cubes": [
+						{"origin": [-15.9, 0, -6], "size": [8, 12, 8], "uv": [0, 67]}
+					]
+				}
+			]
+		}
+	]
+}

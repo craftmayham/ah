@@ -7,6 +7,22 @@
 			}
 		]
 	},
+	"shadow_travel": {
+		"category": "player",
+		"sounds": [
+			{
+				"name": "ah:shadow_travel"
+			}
+		]
+	},
+	"electric_shock": {
+		"category": "hostile",
+		"sounds": [
+			{
+				"name": "ah:electric_shock"
+			}
+		]
+	},
 	"toggle_cryo": {
 		"category": "player",
 		"sounds": [

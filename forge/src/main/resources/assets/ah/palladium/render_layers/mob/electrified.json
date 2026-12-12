@@ -1,0 +1,11 @@
+{
+  "type": "palladium:lightning_sparks",
+  "frequency": 0.8,
+  "amount": 8,
+  "core_color": "#F0F8FF",
+  "glow_color": "#021CA4",
+  "core_opacity": 1.0,
+  "glow_opacity": 0.7,
+  "thickness": 0.005,
+  "normal_transparency": false
+}

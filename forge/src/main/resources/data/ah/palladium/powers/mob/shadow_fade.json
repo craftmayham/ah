@@ -1,0 +1,27 @@
+{
+  "name": "Shadow Fade",
+  "background": "minecraft:textures/block/green_wool.png",
+  "icon": "minecraft:phantom_membrane",
+  "gui_display_type": "tree",
+  "abilities": {
+    "invis": {
+      "type": "palladium:invisibility",
+      "hidden": true,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:brightness_at_position",
+            "min_brightness": 0,
+            "max_brightness": 7
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    }
+  }
+}

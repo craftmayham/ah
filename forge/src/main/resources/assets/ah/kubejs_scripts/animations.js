@@ -143,5 +143,92 @@ PalladiumEvents.registerAnimations((event) => {
                 .setXRotDegrees(30)
         }
     });
+       event.registerForPower('ah/vector_interpolation', 'ah:nanobots', 50, (builder) => {
+
+            const progress = animationUtil.getAnimationTimerAbilityValue(
+                builder.getPlayer(),
+                'ah:nanobots',
+                'vector_interpolation',
+                builder.getPartialTicks()
+            );
+             if (progress > 0.2) {
+             builder.get('body')
+                                         .moveY(8)
+                                          .animate('InOutCubic', progress);
+             builder.get('left_leg')
+                            .rotateX(0.3)
+                             .animate('InOutCubic', progress);
+              builder.get('right_leg')
+                                         .rotateX(0.3)
+                                          .animate('InOutCubic', progress);
+             }
+            });
+
+                   event.registerForPower('ah/goliath_animation', 'ah:nanobots', 50, (builder) => {
+
+                        const progress = animationUtil.getAnimationTimerAbilityValue(
+                            builder.getPlayer(),
+                            'ah:nanobots',
+                            'goliath_animation',
+                            builder.getPartialTicks()
+                        );
+                         if (progress > 0.2) {
+                         builder.get('head')
+                         .setZ(-8)
+                         .setY(-1)
+                         .setXRotDegrees(20)
+                         .setZRotDegrees(0)
+                         .setYRotDegrees(0)
+
+                         .animate('inOutCubic', progress);
+
+
+
+                         }
+                        });
+
+                          event.registerForPower('ah/shadow_tp_animation', 'ah:shadow_step', 10, (builder) => {
+
+                                                const progress = animationUtil.getAnimationTimerAbilityValue(
+                                                    builder.getPlayer(),
+                                                    'ah:shadow_step',
+                                                    'shadow_tp_animation',
+                                                    builder.getPartialTicks()
+                                                );
+                                                 if (progress > 0.0) {
+                                                 builder.get('body')
+
+                                                 .setY(-50)
+
+
+                                                 .animate('inOutCubic', progress);
+
+
+
+                                                 }
+                                                });
+
+    event.registerForPower('ah/big_head_animation', 'ah:mob/big_head', 1, (builder) => {
+
+            const progress = animationUtil.getAnimationTimerAbilityValue(
+                         builder.getPlayer(),
+                          'ah:mob/big_head',
+                         'big_head_animation',
+                     builder.getPartialTicks()
+                     );
+                    if (progress > 0.0) {
+                        builder.get('head')
+
+                     .scaleY(1.8)
+                       .scaleX(1.1)
+                   .scaleZ(1.1)
+
+
+                  .animate('InOutCubic', progress);
+
+
+
+                }
+                    });
 });
 

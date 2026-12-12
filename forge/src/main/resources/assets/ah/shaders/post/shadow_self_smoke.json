@@ -1,0 +1,17 @@
+{
+  "targets": [
+    "smoke"
+  ],
+  "passes": [
+    {
+      "name": "ah:shadow_self_smoke",
+      "intarget": "minecraft:main",
+      "outtarget": "smoke"
+    },
+    {
+      "name": "minecraft:blit",
+      "intarget": "smoke",
+      "outtarget": "minecraft:main"
+    }
+  ]
+}

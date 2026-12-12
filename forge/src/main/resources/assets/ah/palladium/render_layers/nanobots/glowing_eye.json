@@ -1,0 +1,27 @@
+{
+  "type": "palladium:compound",
+  "layers": [
+    {
+      "type": "palladium:skin_overlay",
+      "texture": "ah:textures/models/alpha_masks/nanobots/vr.png"
+    },
+    {
+      "type": "palladium:skin_overlay",
+      "texture": "ah:textures/models/nanobots/eye.png",
+      "render_type": "glow"
+    },
+    {
+      "model_layer": "palladium:humanoid#suit",
+      "texture": "ah:textures/models/nanobots/eye.png",
+      "render_type": "glow",
+      "conditions":  [{
+        "type": "palladium:animation_timer_ability",
+        "power": "ah:nanobots",
+        "ability": "vector_animation",
+        "min": 1,
+        "max": 50
+      }
+      ]
+    }
+    ]
+}

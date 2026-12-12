@@ -1,0 +1,5 @@
+{
+  "textures": "ah:textures/models/armor/bunny/bunny_mask.png",
+  "model_layers": "palladium:humanoid#suit",
+  "hide_second_layer": false
+}

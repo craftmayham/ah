@@ -1,0 +1,16 @@
+{
+  "textures": [
+    "ah:blank_frame",
+	"ah:miss_3",
+	"ah:miss_2",
+	"ah:miss_1",
+	"ah:miss_0",
+		"ah:miss_0",
+			"ah:miss_0",
+				"ah:miss_0",
+	"ah:miss_1",
+	"ah:miss_2",
+	"ah:miss_3",
+	    "ah:blank_frame"
+  ]
+}

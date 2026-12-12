@@ -1,0 +1,154 @@
+{
+  "name": "Headcannon",
+  "background": "minecraft:textures/block/red_wool.png",
+  "icon": "minecraft:bow",
+  "abilities": {
+    "mob_dummy": {
+      "type": "palladium:dummy",
+      "hidden": true,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:interval",
+            "active_ticks": 1,
+            "disabled_ticks": 100
+          },
+          {
+            "type": "ah:has_target"
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    },
+    "headcannon_mob": {
+      "type": "palladium:projectile",
+      "hidden": true,
+      "entity_type": "palladium:custom_projectile",
+      "entity_data": {
+        "Damage": 10,
+        "Gravity": 0,
+        "Size": 1,
+        "Lifetime": 60,
+        "DieOnEntityHit": false,
+        "DieOnBlockHit": true,
+        "ExplosionRadius": 2,
+        "ExplosionCausesFire": false,
+        "ExplosionBlockInteraction": "none",
+        "Appearances": [
+          {
+            "Type": "item",
+            "Item": "minecraft:fire_charge"
+          }
+        ]
+      },
+      "inaccuracy": 0,
+      "velocity": 2,
+      "swinging_arm": "none",
+      "damage_from_player": true,
+      "ignore_player_movement": false,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "mob_dummy"
+          },
+          {
+            "type": "palladium:ability_first_tick",
+            "ability": "mob_dummy"
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    },
+    "headcannon_player": {
+      "type": "palladium:projectile",
+      "hidden": true,
+      "entity_type": "palladium:custom_projectile",
+      "entity_data": {
+        "Damage": 10,
+        "Gravity": 0,
+        "Size": 1,
+        "Lifetime": 60,
+        "DieOnEntityHit": false,
+        "DieOnBlockHit": true,
+        "ExplosionRadius": 2,
+        "ExplosionCausesFire": false,
+        "ExplosionBlockInteraction": "none",
+        "Appearances": [
+          {
+            "Type": "item",
+            "Item": "minecraft:fire_charge"
+          }
+        ]
+      },
+      "inaccuracy": 0,
+      "velocity": 2,
+      "swinging_arm": "none",
+      "damage_from_player": true,
+      "ignore_player_movement": false,
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:ability_enabled",
+            "power": "ah:all_for_one",
+            "ability": "activate_stolen"
+          },
+          {
+            "type": "palladium:interval",
+            "active_ticks": 1,
+            "disabled_ticks": 20
+          },
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "headcannon_toggle"
+          }
+        ]
+      }
+    },
+    "headcannon_toggle": {
+      "type": "palladium:dummy",
+      "icon": "minecraft:blaze_rod",
+      "title": "Headcannon",
+      "hidden": false,
+      "hidden_in_bar": false,
+      "list_index": 0,
+      "gui_position": [
+        0,
+        0
+      ],
+      "description": "null",
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:toggle",
+            "cooldown": 0,
+            "key_type": "key_bind",
+            "needs_empty_hand": false,
+            "allow_scrolling_when_crouching": true
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    },
+    "headcannon_render": {
+      "type": "palladium:render_layer",
+      "hidden": true,
+      "render_layer": "ah:mob/headcannon"
+    }
+  }
+}

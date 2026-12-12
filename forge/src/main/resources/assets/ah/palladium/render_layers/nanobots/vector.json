@@ -1,0 +1,148 @@
+{
+  "type": "palladium:compound",
+  "layers": [
+    {
+      "type": "palladium:skin_overlay",
+      "texture": "ah:textures/models/alpha_masks/nanobots/vr.png"
+    },
+    {
+      "type": "palladium:skin_overlay",
+      "texture": "ah:textures/models/nanobots/eye.png"
+    },
+    {
+      "model_layer": "palladium:humanoid#suit",
+      "texture": {
+        "base": "ah:textures/models/nanobots/nanobots_base.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "ah:textures/models/alpha_masks/nanobots/vector/vector_#TIMER.png"
+          }
+        ],
+        "variables": {
+          "TIMER": {
+            "type": "palladium:animation_timer_ability",
+            "power": "ah:nanobots",
+            "ability": "vector_animation"
+          }
+        }
+      }
+    },
+    {
+      "model_layer": "ah:goat_legs",
+      "texture": {
+        "base": "ah:textures/models/nanobots/goat_legs.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "ah:textures/models/alpha_masks/nanobots/goat_legs/goat_legs_#TIMER.png"
+          }
+        ],
+        "variables": {
+          "TIMER": {
+            "type": "palladium:animation_timer_ability",
+            "power": "ah:nanobots",
+            "ability": "vector_interpolation"
+          }
+        }
+      }
+    },
+    {
+      "model_layer": "palladium:humanoid#suit",
+      "texture": "ah:textures/models/nanobots/nanobots_base_glow.png",
+      "render_type": "glow",
+      "conditions":  [{
+        "type": "palladium:animation_timer_ability",
+        "power": "ah:nanobots",
+        "ability": "vector_animation",
+        "min": 48,
+        "max": 50
+      }
+      ]
+    },
+    {
+      "model_layer": "ah:goat_legs",
+      "texture": "ah:textures/models/nanobots/goat_legs_glow.png",
+      "render_type": "glow",
+      "conditions":  [{
+        "type": "palladium:animation_timer_ability",
+        "power": "ah:nanobots",
+        "ability": "vector_interpolation",
+        "min": 8,
+        "max": 8
+      }
+      ]
+    },
+    {
+      "type": "geckolib:default",
+      "model": "ah:geo/blaster.geo.json",
+      "render_type": "glow",
+      "conditions":  [{
+        "type": "palladium:animation_timer_ability",
+        "power": "ah:nanobots",
+        "ability": "vector_interpolation",
+        "min": 8,
+        "max": 8
+      }
+      ],
+      "texture": {
+        "base": "ah:textures/models/nanobots/blaster_glow.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "ah:textures/models/alpha_masks/nanobots/blaster/blaster_#TIMER.png"
+          }
+        ],
+        "variables": {
+          "TIMER": {
+            "type": "palladium:animation_timer_ability",
+            "power": "ah:nanobots",
+            "ability": "vector_interpolation"
+          }
+        }
+      },
+      "animation_file": "ah:animations/blaster.animation.json",
+      "animation_controller": [
+        {
+          "name": "blaster",
+          "transition_tick_time": 5,
+          "triggers": {
+            "open": "animation.ah.nanobots_open",
+            "close": "animation.ah.nanobots_close"
+          }
+        }
+      ]
+    },
+    {
+      "type": "geckolib:default",
+      "model": "ah:geo/blaster.geo.json",
+      "texture": {
+        "base": "ah:textures/models/nanobots/blaster.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "ah:textures/models/alpha_masks/nanobots/blaster/blaster_#TIMER.png"
+          }
+        ],
+        "variables": {
+          "TIMER": {
+            "type": "palladium:animation_timer_ability",
+            "power": "ah:nanobots",
+            "ability": "vector_interpolation"
+          }
+        }
+      },
+      "animation_file": "ah:animations/blaster.animation.json",
+      "animation_controller": [
+        {
+          "name": "blaster",
+          "transition_tick_time": 5,
+          "triggers": {
+            "open": "animation.ah.nanobots_open",
+            "close": "animation.ah.nanobots_close"
+          }
+        }
+      ]
+    }
+  ]
+}

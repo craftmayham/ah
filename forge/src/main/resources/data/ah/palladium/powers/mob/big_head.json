@@ -1,0 +1,26 @@
+{
+  "name": "Big Head",
+  "background": "minecraft:textures/block/red_wool.png",
+  "icon": "minecraft:bow",
+  "abilities": {
+    "big_head_animation": {
+      "type": "palladium:animation_timer",
+      "hidden": true,
+      "start_value": 0,
+      "max_value": 1,
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:entity_type",
+            "entity_type": "minecraft:player"
+          }
+        ]
+      }
+    },
+    "render":    {
+  "type": "palladium:render_layer",
+  "hidden": true,
+  "render_layer": "ah:mob/item_layer"
+}
+  }
+}

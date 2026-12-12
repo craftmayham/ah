@@ -1,0 +1,28 @@
+{
+  "type": "palladium:compound",
+  "layers": [
+    {
+      "model_layer": "ah:goliath_body",
+      "texture": "ah:textures/models/nanobots/goliath_body.png"
+    },
+    {
+      "model_layer": "palladium:humanoid#suit",
+      "texture": {
+        "base": "ah:textures/models/nanobots/nanobots_base.png",
+        "transformers": [
+          {
+            "type": "palladium:alpha_mask",
+            "mask": "ah:textures/models/alpha_masks/nanobots/vector/vector_#TIMER.png"
+          }
+        ],
+        "variables": {
+          "TIMER": {
+            "type": "palladium:animation_timer_ability",
+            "power": "ah:nanobots",
+            "ability": "goliath_animation"
+          }
+        }
+      }
+    }
+    ]
+}

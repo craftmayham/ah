@@ -1,10 +1,22 @@
 {
   "required": true,
-  "package": "com.ah.mixin.forge",
+  "minVersion": "0.8",
+  "package": "com.craftmayham.ah.mixin",
   "compatibilityLevel": "JAVA_17",
+  "refmap": "ah-forge-refmap.json",
+  "mixins": [],
   "client": [
-  ],
-  "mixins": [
+    "AvatarRendererMixin",
+    "EntityRenderDispatcherMixin",
+    "FirstPersonHandMixin",
+    "AbilityBarRendererMixin",
+    "LocalPlayerMixin",
+    "EntityMixin",
+    "MinecraftMixin",
+    "HudPlayerMixin",
+    "OptionsMixin",
+    "PostChainAccessor",
+    "MoonTextureMixin"
   ],
   "injectors": {
     "defaultRequire": 1

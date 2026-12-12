@@ -1,0 +1,84 @@
+{
+  "name": "Tactile Pyrokinesis",
+  "background": "minecraft:textures/block/orange_wool.png",
+  "icon": "minecraft:lava_bucket",
+  "gui_display_type": "tree",
+  "abilities": {
+    "start": {
+      "type": "palladium:dummy",
+      "hidden": true,
+      "hidden_in_bar": true,
+      "conditions": {
+        "enabling": [],
+        "unlocking": [
+          {
+            "type": "hertz:dampened_by",
+            "effect": "dampened:genetic"
+          }
+        ]
+      }
+    },
+    "fire_aspect": {
+      "type": "palladium:fire_aspect",
+      "hidden": true,
+      "time": 5,
+      "max_time": 5,
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "start"
+          }
+        ]
+      }
+    },
+    "lavawalk": {
+      "type": "palladium:fluid_walking",
+      "hidden": true,
+      "fluid_tag": "minecraft:lava",
+      "conditions": {
+        "unlocking": [
+          {
+            "type": "palladium:ability_unlocked",
+            "ability": "start"
+          }
+        ]
+      }
+    },
+    "particles": {
+      "type": "palladium:command",
+      "icon": "minecraft:command_block",
+      "title": "null",
+      "bar_color": "light_gray",
+      "hidden": false,
+      "hidden_in_bar": false,
+      "list_index": -1,
+      "gui_position": "null",
+      "gui_frame_type": "task",
+      "description": "null",
+      "first_tick_commands": [],
+      "last_tick_commands": [],
+      "commands": [
+        "particle minecraft:flame ~ ~ ~ 0.8 1.2 0.8 0.05 10 force"
+      ],
+      "conditions": {
+        "enabling": [
+          {
+            "type": "palladium:interval",
+            "active_ticks": 1,
+            "disabled_ticks": 10
+          },
+          {
+            "type": "ah:has_target"
+          }
+        ],
+        "unlocking": [
+          {
+            "type": "palladium:ability_enabled",
+            "ability": "start"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,7 +1,6 @@
 PalladiumEvents.registerProperties((event) => {
   // if (event.getEntityType() === "minecraft:player") {
-  event.registerProperty("name", "string", "None");
-  event.registerProperty("description", "string", "");
+
   event.registerProperty("powerCount", "integer", 0);
   event.registerProperty("powerSelect", "integer", 0);
   event.registerProperty("collectionSelector", "integer", 1);
@@ -22,5 +21,6 @@ PalladiumEvents.registerProperties((event) => {
   event.registerProperty("hasPower", "boolean", false);
 
   event.registerProperty("form", "integer", 0);
+
   // }
 });
